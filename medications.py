@@ -28,3 +28,19 @@ for med in medications:
         med["completed"]=True
 
 print(medications[2])
+
+#convert to minutes
+def convert_to_minutes(time_str):
+    """
+        Function to convert str time to minutes from midnight (0:00)
+        @p time_str(str): input str denoting time
+        @r minutes(int): time as minutes from midnight
+    """
+    hr,minutes=time_str.split(":")
+    return int(hr)*60 + int(minutes)
+
+print(convert_to_minutes("8:30"))
+
+#Sort mediecations list elements by time
+medications.sort(key=lambda med: convert_to_minutes(med["time"]))
+print(medications)

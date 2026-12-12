@@ -22,3 +22,10 @@ medications = [
 print(medications[0]["name"])
 #print the scheduled time of the second medication
 print(medications[1]["time"])
+#change Fish Oil's completion status from False to True
+for i in range(len(medications)):
+    med = medications[i]
+    if med["name"]=='Fish Oil':
+        med["completed"]=True
+
+print(medications[2])

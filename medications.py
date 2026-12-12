@@ -1,6 +1,22 @@
+#medications = list of medications (dict)
 #Medication Dictionary to store medications
-medication = {
-    "name":"Vitamin C",
-    "time":"8:00",
-    "completed":False
-}
+medications = [
+    {
+        "name":"Vitamin C",
+        "time":"8:00",
+        "completed":False
+    },
+    {
+        "name":"B12",
+        "time":"12:00",
+        "completed":False
+    },
+    {
+        "name":"Fish Oil",
+        "time":"12:00",
+        "completed":False
+    }
+]
+
+#print name of the first medication in the medications list
+print(medications[0]["name"])

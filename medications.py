@@ -20,3 +20,5 @@ medications = [
 
 #print name of the first medication in the medications list
 print(medications[0]["name"])
+#print the scheduled time of the second medication
+print(medications[1]["time"])

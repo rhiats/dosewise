@@ -19,15 +19,15 @@ medications = [
 ]
 
 #print name of the first medication in the medications list
-print(medications[0]["name"])
+#print(medications[0]["name"])
 #print the scheduled time of the second medication
-print(medications[1]["time"])
+#print(medications[1]["time"])
 #change Fish Oil's completion status from False to True
 for med in medications:
     if med["name"]=='Fish Oil':
         med["completed"]=True
 
-print(medications[2])
+#print(medications[2])
 
 #convert to minutes
 def convert_to_minutes(time_str):
@@ -39,8 +39,8 @@ def convert_to_minutes(time_str):
     hr,minutes=time_str.split(":")
     return int(hr)*60 + int(minutes)
 
-print(convert_to_minutes("8:30"))
+#print(convert_to_minutes("8:30"))
 
 #Sort mediecations list elements by time
 medications.sort(key=lambda med: convert_to_minutes(med["time"]))
-print(medications)
+#print(medications)

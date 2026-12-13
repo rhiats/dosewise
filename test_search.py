@@ -23,6 +23,22 @@ class TestGetNextMedications(unittest.TestCase):
             ["B12"]
         )
 
+    def test_returns_multiple_meds(self):
+        test_medications = [
+            {"name": "B12", "time": "12:00", "completed": False},
+            {"name": "Fish Oil", "time": "12:00", "completed": False},
+            {"name": "Iron", "time": "14:00", "completed": False}
+        ]
+
+        result = get_next_medications(
+            test_medications,
+            m.convert_to_minutes("10:00")
+        )
+
+        self.assertEqual(
+            [med["name"] for med in result],
+            ["B12", "Fish Oil"]
+        )
 
 if __name__ == "__main__":
     unittest.main()

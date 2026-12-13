@@ -1,0 +1,28 @@
+
+import unittest
+from search import get_next_medications
+import medications as m
+
+#python -m unittest -v test_search.py
+
+class TestGetNextMedications(unittest.TestCase):
+
+    def test_returns_next_incomplete_medication(self):
+        test_medications = [
+            {"name": "Vitamin C", "time": "08:00", "completed": True},
+            {"name": "B12", "time": "12:00", "completed": False},
+        ]
+
+        result = get_next_medications(
+            test_medications,
+            m.convert_to_minutes("10:00")
+        )
+
+        self.assertEqual(
+            [med["name"] for med in result],
+            ["B12"]
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

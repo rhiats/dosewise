@@ -46,3 +46,11 @@ print(binary_search(m.medications, m.convert_to_minutes("06:00")))
 print(binary_search(m.medications, m.convert_to_minutes("10:00")))
 print(binary_search(m.medications, m.convert_to_minutes("13:00")))
 
+indx = binary_search(m.medications,m.convert_to_minutes("10:00"))
+meds_lst=[]
+if indx < len(m.medications):
+    for i in range (indx,len(m.medications)):
+        if m.convert_to_minutes(m.medications[indx]["time"]) == m.convert_to_minutes(m.medications[i]["time"]):
+            meds_lst.append(m.medications[i])
+        else:
+            break

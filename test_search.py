@@ -40,5 +40,22 @@ class TestGetNextMedications(unittest.TestCase):
             ["B12", "Fish Oil"]
         )
 
+    def test_skips_completed_time_slot(self):
+        test_medications = [
+            {"name": "Vitamin C", "time": "08:00", "completed": True},
+            {"name": "B12", "time": "12:00", "completed": True},
+            {"name": "Fish Oil", "time": "12:00", "completed": True},
+            {"name": "Iron", "time": "14:00", "completed": False}
+        ]
+
+        result = get_next_medications(
+            test_medications,
+            m.convert_to_minutes("10:00")
+        )
+
+        self.assertEqual(
+            [med["name"] for med in result],
+            ["Iron"]
+        )
 if __name__ == "__main__":
     unittest.main()

@@ -40,11 +40,11 @@ now = datetime.now()
 target_time_str = now.strftime("%H:%M")
 target_min = m.convert_to_minutes(target_time_str)
 
-print(binary_search(m.medications,target_min))
+#print(binary_search(m.medications,target_min))
 
-print(binary_search(m.medications, m.convert_to_minutes("06:00")))
-print(binary_search(m.medications, m.convert_to_minutes("10:00")))
-print(binary_search(m.medications, m.convert_to_minutes("13:00")))
+#print(binary_search(m.medications, m.convert_to_minutes("06:00")))
+#print(binary_search(m.medications, m.convert_to_minutes("10:00")))
+#print(binary_search(m.medications, m.convert_to_minutes("13:00")))
 
 indx = binary_search(m.medications,m.convert_to_minutes("10:00"))
 meds_lst=[]
@@ -84,21 +84,23 @@ def get_next_medications(medications, target_time):
     indx = left
 
     meds_lst=[]
-    if indx < len(medications):
+    while ((not meds_lst) and (indx < len(medications))):
         for i in range (indx,len(medications)):
             #Time is different
             if (m.convert_to_minutes(medications[indx]["time"]) != m.convert_to_minutes(medications[i]["time"])):
-                indx = i + 1
+                indx = i
                 break
             #Medication is complete
             elif medications[i]["completed"]:
                 continue
             else:
                 meds_lst.append(medications[i])
+        else:
+            indx = len(medications)
 
             
 
 
     return  meds_lst
 
-print(get_next_medications(m.medications, m.convert_to_minutes("10:00")))   
+#print(get_next_medications(m.medications, m.convert_to_minutes("10:00")))   

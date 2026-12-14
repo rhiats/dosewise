@@ -44,10 +44,6 @@ def convert_to_minutes(time_str):
 
 #print(convert_to_minutes("8:30"))
 
-#Sort mediecations list elements by time
-medications.sort(key=lambda med: convert_to_minutes(med["time"]))
-#print(medications)
-
 def mark_medication_completed(medications, medication_id):
     """
         Change the status of a mediction to completed.
@@ -62,3 +58,30 @@ def mark_medication_completed(medications, medication_id):
     for med in medications:
         if med["id"]==medication_id:
             med["completed"]=True
+
+def add_medication(medications, med_name, med_time):
+    """
+        Given the user inputs of med name and med time return an 
+        updated medications list with the newly added medication
+
+        @p medications (lst): list of medications as dicts
+        @p med_name (str): user inputed med name
+        @p med_time (str): user inputed time to take medication
+
+        @r medications (lst): updated with the new medication
+    """
+
+    medications.append({
+        "id":max((med["id"] for med in medications), default=0) + 1,
+        "name":med_name,
+        "time":med_time,
+        "completed":False        
+    })
+
+    return medications
+
+#Sort mediecations list elements by time
+medications.sort(key=lambda med: convert_to_minutes(med["time"]))
+#print(medications)
+
+print(add_medication(medications, "Iron", "2:00"))

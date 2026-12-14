@@ -25,5 +25,22 @@ class TestMarkMedicationCompleted(unittest.TestCase):
         self.assertEqual(
             [med['completed'] for med in test_medications if med['id']==2],[False]
         )
+
+    def test_medication_id_not_found(self):
+        test_medications = [
+            {"id":1,"name": "Vitamin C", "time": "08:00", "completed": False},
+            {"id":2,"name": "B12", "time": "12:00", "completed": False},
+            {"id":3,"name": "Iron", "time": "12:00", "completed": False}
+        ]
+
+        result = mark_medication_completed(
+            test_medications,
+            4
+        )
+
+        self.assertEqual(
+            result,None
+        )
+
 if __name__ == "__main__":
     unittest.main()

@@ -49,3 +49,20 @@ medications.sort(key=lambda med: convert_to_minutes(med["time"]))
 #print(medications)
 
 def mark_medication_completed(medications, medication_id):
+    """
+        Change the status of a mediction to completed.
+        @p: medications (list): list of medications
+        @p: medication_id (int): Identifies the medication
+    """
+    #1. Iterate through the medication list.
+    #2. Find the medication whose id matches medication_id.
+    #3. Change its completed value to True.
+    #4. Leave every other medication unchanged.
+
+    for med in medications:
+        if med["id"]==medication_id:
+            med["completed"]=True
+
+mark_medication_completed(medications, 3)
+
+print(medications)

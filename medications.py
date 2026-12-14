@@ -62,7 +62,3 @@ def mark_medication_completed(medications, medication_id):
     for med in medications:
         if med["id"]==medication_id:
             med["completed"]=True
-
-mark_medication_completed(medications, 3)
-
-print(medications)

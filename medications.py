@@ -2,16 +2,19 @@
 #Medication Dictionary to store medications
 medications = [
     {
+        "id":1,
         "name":"Vitamin C",
         "time":"8:00",
         "completed":False
     },
     {
+        "id":2,
         "name":"B12",
         "time":"12:00",
         "completed":False
     },
     {
+        "id":3,
         "name":"Fish Oil",
         "time":"12:00",
         "completed":False
@@ -44,3 +47,5 @@ def convert_to_minutes(time_str):
 #Sort mediecations list elements by time
 medications.sort(key=lambda med: convert_to_minutes(med["time"]))
 #print(medications)
+
+def mark_medication_completed(medications, medication_id):

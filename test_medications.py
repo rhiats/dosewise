@@ -6,24 +6,24 @@ from medications import mark_medication_completed
 class TestMarkMedicationCompleted(unittest.TestCase):
     def test_marks_correct_medication_completed(self):
         test_medications = [
-            {"id":1,"name": "Vitamin C", "time": "08:00", "completed": True},
+            {"id":1,"name": "Vitamin C", "time": "08:00", "completed": False},
             {"id":2,"name": "B12", "time": "12:00", "completed": False},
             {"id":3,"name": "Iron", "time": "12:00", "completed": False}
         ]
 
-        result = mark_medication_completed(
+        mark_medication_completed(
             test_medications,
             3
         )
 
-        self.assertIs(
-            test_medications["id"][3],True
+        self.assertEqual(
+            [med['completed'] for med in test_medications if med['id']==3],[True]
         )
-        self.assertIs(
-            test_medications["id"][1],False
+        self.assertEqual(
+            [med['completed'] for med in test_medications if med['id']==1],[False]
         )
-        self.assertIs(
-            test_medications["id"][2],False
+        self.assertEqual(
+            [med['completed'] for med in test_medications if med['id']==2],[False]
         )
 if __name__ == "__main__":
     unittest.main()

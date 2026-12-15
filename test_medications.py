@@ -1,5 +1,5 @@
 import unittest
-from medications import mark_medication_completed
+from medications import mark_medication_completed, add_medication
 
 #python -m unittest -v test_medications.py
 
@@ -60,23 +60,25 @@ class TestAddMedication(unittest.TestCase):
     def test_add_medication_successful(self):
         test_medications = [
             {"id":1,"name": "Vitamin C", "time": "08:00", "completed": False},
-            {"id":2,"name": "B12", "time": "12:00", "completed": False},
-            {"id":3,"name": "Iron", "time": "12:00", "completed": False}
+            {"id":2,"name": "B12", "time": "12:00", "completed": False}
         ]
 
-        mark_medication_completed(
-            test_medications,
-            3
+        add_medication(test_medications, "Iron", "14:00")
+
+        self.assertEqual(
+            [med['name'] for med in test_medications if med['name']=='Iron'],['Iron']
         )
 
         self.assertEqual(
-            [med['completed'] for med in test_medications if med['id']==3],[True]
+            [med['time'] for med in test_medications if med['name']=='Iron'],['14:00']
         )
+
         self.assertEqual(
-            [med['completed'] for med in test_medications if med['id']==1],[False]
+            [med['completed'] for med in test_medications if med['name']=='Iron'],[False]
         )
+
         self.assertEqual(
-            [med['completed'] for med in test_medications if med['id']==2],[False]
+            [med['id'] for med in test_medications if med['name']=='Iron'],[3]
         )
 
 if __name__ == "__main__":

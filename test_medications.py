@@ -1,5 +1,5 @@
 import unittest
-from medications import mark_medication_completed, add_medication
+from medications import mark_medication_completed, add_medication, sort_medications_by_time
 
 #python -m unittest -v test_medications.py
 
@@ -138,6 +138,20 @@ class TestAddMedication(unittest.TestCase):
         self.assertEqual(
             [med['id'] for med in test_medications if med['name']=='Vitamin D'],[4]
         )
+
+class TestSortFunc(unittest.TestCase):
+
+    def test_sort_func(self):
+        test_meds = [
+            {"id": 1, "name": "Vitamin C", "time": "8:00", "completed": False},
+            {"id": 2, "name": "Iron", "time": "2:00", "completed": False},
+            {"id": 3, "name": "B12", "time": "12:00", "completed": False}
+        ]
+        meds = sort_medications_by_time(test_meds)
+
+        self.assertEqual(
+            [med['name'] for med in meds],["Iron", "Vitamin C", "B12"]
+        )    
 
 if __name__ == "__main__":
     unittest.main()

@@ -81,7 +81,15 @@ def add_medication(medications, med_name, med_time):
     return medications
 
 #Sort mediecations list elements by time
-medications.sort(key=lambda med: convert_to_minutes(med["time"]))
+def sort_medications_by_time(medications):
+    """
+        Sort list of medications by time for binary search algorithm
+        @p medications (list): List of medications as dict obj
+        @r medications (list): sorted by time
+    """
+    medications.sort(key=lambda med: convert_to_minutes(med["time"]))
+    return medications
+
 #print(medications)
 
-print(add_medication(medications, "Iron", "2:00"))
+#print(add_medication(medications, "Iron", "2:00"))

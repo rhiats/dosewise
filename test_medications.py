@@ -151,6 +151,19 @@ class TestSortFunc(unittest.TestCase):
 
         self.assertEqual(
             [med['name'] for med in meds],["Iron", "Vitamin C", "B12"]
+        )
+
+    def test_sort_func_same_time(self):
+        test_meds = [
+            {"id": 1, "name": "Vitamin C", "time": "8:00", "completed": False},
+            {"id": 2, "name": "B12", "time": "12:00", "completed": False},
+            {"id": 3, "name": "Fish Oil", "time": "12:00", "completed": False},
+            {"id": 4, "name":"Iron", "time": "2:00", "completed":False}
+        ]
+        meds = sort_medications_by_time(test_meds)
+
+        self.assertEqual(
+            [med['name'] for med in meds],["Iron","Vitamin C","B12","Fish Oil"]
         )    
 
 if __name__ == "__main__":

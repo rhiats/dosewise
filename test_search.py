@@ -87,5 +87,50 @@ class TestGetNextMedications(unittest.TestCase):
             result,
             []
         )
+
+    def test_target_time_is_before_first_med(self):
+        test_medications = [
+            {"id": 1, "name": "Iron", "time": "02:00", "completed": False},
+            {"id": 2, "name": "Vitamin C", "time": "08:00", "completed": False},
+            {"id": 3, "name": "B12", "time": "12:00", "completed": False},
+            {"id": 4, "name": "Fish Oil", "time": "12:00", "completed": False},
+            {"id": 5, "name": "Calcium", "time": "18:00", "completed": False}
+        ]
+
+        m_lst=get_next_medications(test_medications, m.convert_to_minutes("01:00"))
+
+        self.assertEqual(
+            m_lst,[{"id": 1, "name": "Iron", "time": "02:00", "completed": False}]
+        )
+    
+    def test_target_time_falls_between_scheduled_medications(self):
+        test_medications = [
+            {"id": 1, "name": "Iron", "time": "02:00", "completed": False},
+            {"id": 2, "name": "Vitamin C", "time": "08:00", "completed": False},
+            {"id": 3, "name": "B12", "time": "12:00", "completed": False},
+            {"id": 4, "name": "Fish Oil", "time": "12:00", "completed": False},
+            {"id": 5, "name": "Calcium", "time": "18:00", "completed": False}
+        ]
+
+        m_lst=get_next_medications(test_medications, m.convert_to_minutes("10:00"))
+
+        self.assertEqual(
+            m_lst,[{"id": 3, "name": "B12", "time": "12:00", "completed": False},{"id": 4, "name": "Fish Oil", "time": "12:00", "completed": False}]
+        )
+
+    def test_target_time_exactly_matches_a_medication_scheduled_time(self):
+        test_medications = [
+            {"id": 1, "name": "Iron", "time": "02:00", "completed": False},
+            {"id": 2, "name": "Vitamin C", "time": "08:00", "completed": False},
+            {"id": 3, "name": "B12", "time": "12:00", "completed": False},
+            {"id": 4, "name": "Fish Oil", "time": "12:00", "completed": False},
+            {"id": 5, "name": "Calcium", "time": "18:00", "completed": False}
+        ]
+
+        m_lst=get_next_medications(test_medications, m.convert_to_minutes("12:00"))
+
+        self.assertEqual(
+            m_lst,[{"id": 3, "name": "B12", "time": "12:00", "completed": False},{"id": 4, "name": "Fish Oil", "time": "12:00", "completed": False}]
+        )
 if __name__ == "__main__":
     unittest.main()

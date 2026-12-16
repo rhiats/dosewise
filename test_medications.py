@@ -115,5 +115,29 @@ class TestAddMedication(unittest.TestCase):
             [med['id'] for med in test_medications if med['name']=='Vitamin D'],[4]
         )
 
+    def test_add_medication_increment_skip(self):
+        test_medications = [
+            {"id":1,"name": "Vitamin C", "time": "08:00", "completed": False},
+            {"id":3,"name": "Iron", "time": "12:00", "completed": False}
+        ]
+
+        add_medication(test_medications, "Vitamin D", "09:00")
+
+        self.assertEqual(
+            [med['name'] for med in test_medications if med['name']=='Vitamin D'],['Vitamin D']
+        )
+
+        self.assertEqual(
+            [med['time'] for med in test_medications if med['name']=='Vitamin D'],['09:00']
+        )
+
+        self.assertEqual(
+            [med['completed'] for med in test_medications if med['name']=='Vitamin D'],[False]
+        )
+
+        self.assertEqual(
+            [med['id'] for med in test_medications if med['name']=='Vitamin D'],[4]
+        )
+
 if __name__ == "__main__":
     unittest.main()
